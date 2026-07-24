@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- SEO -->
+<title id="pageTitle">BMI Calculator | BMI ক্যালকুলেটর – Free Online Health & Body Mass Index Tool</title>
+<meta id="metaDesc" name="description" content="Free online BMI Calculator - check your Body Mass Index in English or বাংলা. Enter age, height and weight to instantly see your BMI, ideal weight range and health tips. বিনামূল্যে BMI ক্যালকুলেটর।" />
+<meta name="keywords" content="BMI calculator, BMI ক্যালকুলেটর, body mass index calculator, height weight calculator, ideal weight calculator, বাংলা BMI, health calculator online, free BMI tool" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Chand" />
+<link rel="canonical" href="https://chand241.github.io/BMI-Calculator/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta id="ogTitle" property="og:title" content="BMI Calculator - Free Online Body Mass Index Tool | BMI ক্যালকুলেটর" />
+<meta id="ogDesc" property="og:description" content="Instantly calculate your BMI, ideal weight and get health tips in English or বাংলা. 100% free, no signup." />
+<meta property="og:url" content="https://chand241.github.io/BMI-Calculator/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="bn_BD" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary" />
+<meta id="twTitle" name="twitter:title" content="BMI Calculator | BMI ক্যালকুলেটর" />
+<meta id="twDesc" name="twitter:description" content="Free online BMI Calculator with English & Bangla support." />
+
+<link rel="icon" type="image/png" href="image/p1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B2027;
+  --muted:#5C7075;
+  --card-bg:rgba(255,255,255,0.86);
+  --card-border:rgba(255,255,255,0.6);
+  --field-bg:rgba(255,255,255,0.65);
+  --field-border:#D8E2E2;
+  --accent:#0E7C86;
+  --accent-2:#14B8A6;
+  --under:#2563EB;
+  --normal:#16A34A;
+  --over:#F59E0B;
+  --obese:#DC2626;
+  --shadow:0 20px 60px rgba(6,30,34,0.25);
+  --radius-lg:28px;
+  --radius-md:16px;
+  --radius-sm:10px;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100vh;
+  font-family:'Outfit','Hind Siliguri',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(20,184,166,0.35), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(37,99,235,0.25), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(14,124,134,0.35), transparent 55%),
+    linear-gradient(160deg,#07242B 0%, #0C3138 45%, #0A2A30 100%);
+  background-attachment:fixed;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px 18px;
+}
+.bg-orb{
+  position:fixed; border-radius:50%; filter:blur(60px); z-index:0; pointer-events:none;
+  opacity:0.55; animation:drift 18s ease-in-out infinite alternate;
+}
+.orb1{ width:260px;height:260px; background:var(--accent-2); top:8%; left:6%; }
+.orb2{ width:220px;height:220px; background:var(--under); bottom:6%; right:8%; animation-delay:3s; }
+@keyframes drift{ from{ transform:translateY(0) translateX(0);} to{ transform:translateY(30px) translateX(20px);} }
+@media (prefers-reduced-motion: reduce){ .bg-orb{ animation:none; } }
+
+.wrap{ position:relative; z-index:1; width:100%; max-width:900px; }
+
+.app{
+  background:var(--card-bg);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+header.top{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 30px; border-bottom:1px solid rgba(11,32,39,0.08);
+  gap:12px; flex-wrap:wrap;
+}
+header.top .brand{ display:flex; align-items:center; gap:12px; }
+header.top .brand .icon{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;
+  box-shadow:0 6px 16px rgba(14,124,134,0.35);
+}
+header.top h1{ margin:0; font-size:20px; font-weight:700; letter-spacing:0.2px; }
+header.top p{ margin:2px 0 0; font-size:13px; color:var(--muted); font-family:'Hind Siliguri',sans-serif; }
+.lang-toggle{
+  display:flex; align-items:center; gap:0; border-radius:999px; padding:3px;
+  background:rgba(11,32,39,0.06); border:1px solid rgba(11,32,39,0.08);
+}
+.lang-toggle button{
+  flex:none; padding:7px 14px; font-size:12.5px; font-weight:700; border-radius:999px;
+  background:transparent; color:var(--muted); box-shadow:none; font-family:'Hind Siliguri',sans-serif;
+}
+.lang-toggle button.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;
+  box-shadow:0 4px 10px rgba(14,124,134,0.3);
+}
+.lang-toggle button:hover:not(.active){ transform:none; background:rgba(11,32,39,0.1); }
+
+.grid{
+  display:grid; grid-template-columns:1.05fr 1fr; gap:0;
+}
+@media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
+
+.panel{ padding:28px 30px; }
+.panel.form-panel{ border-right:1px solid rgba(11,32,39,0.08); }
+@media (max-width:760px){ .panel.form-panel{ border-right:none; border-bottom:1px solid rgba(11,32,39,0.08); } }
+
+.field{ margin-bottom:18px; text-align:left; }
+.field label{
+  display:block; font-weight:600; margin-bottom:7px; font-size:14px;
+  color:var(--ink); font-family:'Hind Siliguri',sans-serif;
+}
+input[type=number]{
+  width:100%; padding:12px 14px; border-radius:var(--radius-sm);
+  border:1.5px solid var(--field-border); background:var(--field-bg);
+  font-size:16px; font-family:'JetBrains Mono',monospace; font-weight:500;
+  color:var(--ink); outline:none; transition:border-color .2s, box-shadow .2s, background .2s;
+}
+input[type=number]::placeholder{ color:#9BB0B2; font-family:'Hind Siliguri',sans-serif; }
+input[type=number]:focus{
+  border-color:var(--accent-2); background:#fff;
+  box-shadow:0 0 0 4px rgba(20,184,166,0.15);
+}
+.height-row{ display:flex; gap:14px; }
+.height-row > div{ flex:1; }
+
+.btn-row{ display:flex; gap:10px; margin-top:6px; }
+button{
+  flex:1; padding:13px 0; border:none; border-radius:var(--radius-sm);
+  font-size:15px; font-weight:600; cursor:pointer; transition:transform .15s, box-shadow .15s, background .2s;
+  font-family:'Hind Siliguri',sans-serif;
+}
+button:focus-visible{ outline:3px solid var(--accent-2); outline-offset:2px; }
+button.calculate{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;
+  box-shadow:0 10px 22px rgba(14,124,134,0.35);
+}
+button.calculate:hover{ transform:translateY(-2px); box-shadow:0 14px 26px rgba(14,124,134,0.45); }
+button.secondary{ background:rgba(11,32,39,0.06); color:var(--ink); }
+button.secondary:hover{ background:rgba(11,32,39,0.12); }
+
+/* ---- Result panel ---- */
+.result-panel{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+.gauge-wrap{ position:relative; width:230px; height:120px; margin:6px 0 4px; }
+.gauge-arc{
+  position:absolute; inset:0; width:230px; height:115px; overflow:hidden; border-radius:115px 115px 0 0;
+}
+.gauge-arc::before{
+  content:''; position:absolute; inset:0;
+  background:conic-gradient(from 270deg at 50% 100%,
+    var(--under) 0deg 43.7deg,
+    var(--normal) 43.7deg 77.1deg,
+    var(--over) 77.1deg 100.7deg,
+    var(--obese) 100.7deg 180deg,
+    transparent 180deg 360deg);
+}
+.gauge-hole{
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:170px; height:85px; background:var(--card-bg); border-radius:170px 170px 0 0;
+}
+.needle{
+  position:absolute; left:50%; bottom:0; width:3px; height:92px;
+  background:var(--ink); transform-origin:bottom center; transform:translateX(-50%) rotate(-90deg);
+  transition:transform 1s cubic-bezier(.34,1.56,.64,1);
+  border-radius:3px;
+}
+.needle::after{
+  content:''; position:absolute; bottom:-7px; left:50%; transform:translateX(-50%);
+  width:14px; height:14px; border-radius:50%; background:var(--ink);
+}
+.bmi-figure{ margin-top:2px; }
+.bmi-figure .label{ font-size:13px; color:var(--muted); font-family:'Hind Siliguri',sans-serif; font-weight:600; }
+.bmi-figure .value{ font-family:'JetBrains Mono',monospace; font-size:44px; font-weight:700; line-height:1.1; }
+.category-chip{
+  display:inline-block; margin-top:8px; padding:6px 16px; border-radius:999px;
+  font-size:14px; font-weight:700; font-family:'Hind Siliguri',sans-serif; color:#fff;
+}
+.ideal-weight{
+  margin-top:14px; font-size:14px; color:var(--ink); font-family:'JetBrains Mono',monospace;
+  background:rgba(11,32,39,0.05); padding:10px 14px; border-radius:var(--radius-sm); width:100%;
+}
+.tip{
+  margin-top:12px; font-size:14.5px; color:var(--ink); font-weight:500;
+  padding:14px 16px; background:rgba(20,184,166,0.1); border-radius:var(--radius-sm);
+  font-family:'Hind Siliguri',sans-serif; text-align:left; width:100%; border-left:4px solid var(--accent-2);
+}
+.action-buttons{ display:flex; gap:8px; margin-top:16px; width:100%; }
+.action-buttons button{ padding:10px 0; font-size:13.5px; }
+.hidden{ display:none !important; }
+.placeholder-msg{
+  color:var(--muted); font-family:'Hind Siliguri',sans-serif; font-size:14px; margin-top:20px;
+}
+
+/* ---- Legend ---- */
+.legend{
+  display:flex; flex-wrap:wrap; gap:8px; padding:18px 30px 22px; border-top:1px solid rgba(11,32,39,0.08);
+}
+.legend .chip{
+  display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600;
+  font-family:'Hind Siliguri',sans-serif; color:var(--ink);
+  background:rgba(11,32,39,0.04); padding:6px 10px; border-radius:999px;
+}
+.legend .dot{ width:9px;height:9px;border-radius:50%; }
+
+/* ---- History ---- */
+.history{ border-top:1px solid rgba(11,32,39,0.08); }
+.history summary{
+  cursor:pointer; padding:16px 30px; font-weight:700; font-size:14.5px;
+  font-family:'Hind Siliguri',sans-serif; color:var(--accent); list-style:none;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.history summary::-webkit-details-marker{ display:none; }
+.history summary .arrow{ transition:transform .2s; }
+.history[open] summary .arrow{ transform:rotate(90deg); }
+.history-list{ padding:0 30px 22px; display:flex; flex-direction:column; gap:8px; max-height:220px; overflow-y:auto; }
+.history-item{
+  display:flex; justify-content:space-between; gap:10px; align-items:center;
+  padding:10px 14px; background:rgba(11,32,39,0.04); border-radius:var(--radius-sm); font-size:13px;
+}
+.history-item .h-date{ color:var(--muted); font-family:'Hind Siliguri',sans-serif; font-size:12px; }
+.history-item .h-result{ font-family:'JetBrains Mono',monospace; font-weight:600; }
+.history-empty{ color:var(--muted); font-size:13px; font-family:'Hind Siliguri',sans-serif; padding:0 30px 20px; }
+.clear-history{
+  font-size:12.5px; font-weight:600; color:var(--obese); background:none; border:none; cursor:pointer;
+  flex:none; padding:4px 8px; font-family:'Hind Siliguri',sans-serif;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#EAF2F2;
+    --muted:#9FB4B6;
+    --card-bg:rgba(15,35,40,0.82);
+    --card-border:rgba(255,255,255,0.12);
+    --field-bg:rgba(255,255,255,0.06);
+    --field-border:rgba(255,255,255,0.14);
+  }
+  input[type=number]:focus{ background:rgba(255,255,255,0.1); }
+  .gauge-hole{ background:var(--card-bg); }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb1" aria-hidden="true"></div>
+<div class="bg-orb orb2" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="app" role="main" aria-label="BMI Calculator">
+
+    <header class="top">
+      <div class="brand">
+        <div class="icon">🩺</div>
+        <div>
+          <h1 data-i18n="headerTitle">BMIscan - BMI ক্যালকুলেটর</h1>
+          <p data-i18n="headerSubtitle">আপনার স্বাস্থ্য পরিমাপ করুন কয়েক সেকেন্ডে</p>
+        </div>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button id="langBnBtn" class="active" onclick="setLanguage('bn')">বাংলা</button>
+        <button id="langEnBtn" onclick="setLanguage('en')">English</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- FORM -->
+      <section class="panel form-panel">
+        <div class="field">
+          <label for="age" data-i18n="ageLabel">বয়স (বছর)</label>
+          <input type="number" id="age" data-i18n-ph="agePh" placeholder="যেমন: ২৫" min="2" max="120" step="1" />
+        </div>
+
+        <div class="field height-row">
+          <div>
+            <label for="heightFeet" data-i18n="heightFtLabel">উচ্চতা (ফুট)</label>
+            <input type="number" id="heightFeet" data-i18n-ph="ftPh" placeholder="ফুট" min="0" step="1" />
+          </div>
+          <div>
+            <label for="heightInch" data-i18n="heightInLabel">উচ্চতা (ইঞ্চি)</label>
+            <input type="number" id="heightInch" data-i18n-ph="inPh" placeholder="ইঞ্চি" min="0" max="11" step="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="weight"><span data-i18n="weightLabel">ওজন</span> (<span id="weightUnit">kg</span>)</label>
+          <input type="number" id="weight" placeholder="kg" min="0" step="0.1" />
+        </div>
+
+        <div class="btn-row">
+          <button class="calculate" data-i18n="calcBtn" onclick="calculateBMI()">হিসাব করুন</button>
+          <button class="secondary" data-i18n="unitBtn" onclick="toggleUnit()">ইউনিট পরিবর্তন</button>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="panel result-panel">
+        <div class="gauge-wrap" aria-hidden="true">
+          <div class="gauge-arc"></div>
+          <div class="gauge-hole"></div>
+          <div class="needle" id="needle"></div>
+        </div>
+
+        <div class="bmi-figure" id="bmiFigure">
+          <div class="label" data-i18n="bmiLabel">আপনার BMI</div>
+          <div class="value" id="bmiValue">—</div>
+          <span class="category-chip hidden" id="categoryChip"></span>
+        </div>
+
+        <p class="placeholder-msg" id="placeholderMsg" data-i18n="placeholderMsg">তথ্য দিয়ে "হিসাব করুন" চাপুন</p>
+
+        <div class="result-container hidden" id="resultContainer">
+          <div class="ideal-weight" id="idealWeight"></div>
+          <div class="tip" id="tip"></div>
+          <div class="action-buttons">
+            <button class="secondary" data-i18n="saveBtn" onclick="saveResult()">💾 সেভ</button>
+            <button class="secondary" data-i18n="shareBtn" onclick="shareBMI()">📤 শেয়ার</button>
+            <button class="secondary" data-i18n="printBtn" onclick="window.print()">🖨️ প্রিন্ট</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="legend">
+      <span class="chip"><span class="dot" style="background:var(--under)"></span><span data-i18n="legendUnder">কম ওজন (&lt;18.5)</span></span>
+      <span class="chip"><span class="dot" style="background:var(--normal)"></span><span data-i18n="legendNormal">স্বাভাবিক (18.5–24.9)</span></span>
+      <span class="chip"><span class="dot" style="background:var(--over)"></span><span data-i18n="legendOver">বেশি ওজন (25–29.9)</span></span>
+      <span class="chip"><span class="dot" style="background:var(--obese)"></span><span data-i18n="legendObese">অতিরিক্ত ওজন (30+)</span></span>
+    </div>
+
+    <details class="history" id="historyDetails">
+      <summary>
+        <span data-i18n="historyTitle">📊 আগের হিসাবের ইতিহাস</span>
+        <span class="arrow">▸</span>
+      </summary>
+      <div class="history-list" id="historyList"></div>
+    </details>
+
+  </div>
+</div>
+
+<script>
+/* ---------------- Translations ---------------- */
+const UI_TEXT = {
+  bn: {
+    headerTitle: "BMIscan - BMI ক্যালকুলেটর",
+    headerSubtitle: "আপনার স্বাস্থ্য পরিমাপ করুন কয়েক সেকেন্ডে",
+    ageLabel: "বয়স (বছর)", agePh: "যেমন: ২৫",
+    heightFtLabel: "উচ্চতা (ফুট)", ftPh: "ফুট",
+    heightInLabel: "উচ্চতা (ইঞ্চি)", inPh: "ইঞ্চি",
+    weightLabel: "ওজন",
+    calcBtn: "হিসাব করুন", unitBtn: "ইউনিট পরিবর্তন",
+    bmiLabel: "আপনার BMI",
+    placeholderMsg: 'তথ্য দিয়ে "হিসাব করুন" চাপুন',
+    saveBtn: "💾 সেভ", shareBtn: "📤 শেয়ার", printBtn: "🖨️ প্রিন্ট",
+    legendUnder: "কম ওজন (<18.5)", legendNormal: "স্বাভাবিক (18.5–24.9)",
+    legendOver: "বেশি ওজন (25–29.9)", legendObese: "অতিরিক্ত ওজন (30+)",
+    historyTitle: "📊 আগের হিসাবের ইতিহাস",
+    historyEmpty: "এখনও কোনো হিসাব সেভ করা হয়নি।",
+    clearHistory: "🗑️ সব মুছুন",
+    idealWeightPrefix: "আদর্শ ওজন:",
+    saveAlert: "রেজাল্ট সেভ করা হয়েছে!",
+    copyAlert: "রেজাল্ট কপি করা হয়েছে!\n\n",
+    shareTagline: "BMI ক্যালকুলেটর ব্যবহার করে দেখুন👇",
+    err_weight: "সঠিক ওজন লিখুন",
+    err_height_missing: "উচ্চতা লিখুন",
+    err_inch: "ইঞ্চি অবশ্যই ০ থেকে ১১ এর মধ্যে হতে হবে",
+    err_age: "সঠিক বয়স লিখুন (২-১২০)",
+    err_height_invalid: "সঠিক উচ্চতা লিখুন",
+    bmiResultPrefix: "আপনার BMI:"
+  },
+  en: {
+    headerTitle: "BMI Calculator",
+    headerSubtitle: "Check your health in just a few seconds",
+    ageLabel: "Age (Years)", agePh: "e.g. 25",
+    heightFtLabel: "Height (Feet)", ftPh: "Feet",
+    heightInLabel: "Height (Inches)", inPh: "Inches",
+    weightLabel: "Weight",
+    calcBtn: "Calculate", unitBtn: "Change Unit",
+    bmiLabel: "Your BMI",
+    placeholderMsg: 'Enter your details and press "Calculate"',
+    saveBtn: "💾 Save", shareBtn: "📤 Share", printBtn: "🖨️ Print",
+    legendUnder: "Underweight (<18.5)", legendNormal: "Normal (18.5–24.9)",
+    legendOver: "Overweight (25–29.9)", legendObese: "Obese (30+)",
+    historyTitle: "📊 Calculation History",
+    historyEmpty: "No calculations saved yet.",
+    clearHistory: "🗑️ Clear All",
+    idealWeightPrefix: "Ideal weight:",
+    saveAlert: "Result saved!",
+    copyAlert: "Result copied!\n\n",
+    shareTagline: "Try the BMI Calculator👇",
+    err_weight: "Enter a valid weight",
+    err_height_missing: "Enter your height",
+    err_inch: "Inches must be between 0 and 11",
+    err_age: "Enter a valid age (2-120)",
+    err_height_invalid: "Enter a valid height",
+    bmiResultPrefix: "Your BMI:"
+  }
+};
+
+const CATS = {
+  bn: {
+    child_severe_under: { category:"অতিরিক্ত কম ওজন", tip:"শিশুর ওজন খুব কম। পুষ্টিকর খাদ্য এবং ডাক্তারের পরামর্শ প্রয়োজন।" },
+    child_under: { category:"কম ওজন", tip:"শিশুর ওজন কিছুটা কম। পুষ্টিকর খাদ্য গ্রহণ করুন।" },
+    child_normal: { category:"স্বাভাবিক", tip:"শিশুর ওজন স্বাভাবিক। ভালো খাদ্যাভ্যাস বজায় রাখুন।" },
+    child_over: { category:"বেশি ওজন", tip:"শিশুর ওজন বেশি। স্বাস্থ্যকর খাদ্য এবং শারীরিক ক্রিয়াকলাপ বাড়ান।" },
+    child_obese: { category:"অতিরিক্ত ওজন", tip:"শিশুর ওজন অনেক বেশি। ডাক্তারের পরামর্শ নিন।" },
+    adult_under: { category:"কম ওজন", tip:"আপনি Underweight। পুষ্টিকর খাদ্য খান এবং ডাক্তারের সাথে পরামর্শ করুন।" },
+    adult_normal: { category:"স্বাভাবিক", tip:"আপনার ওজন স্বাভাবিক। স্বাস্থ্যকর জীবন চালিয়ে যান।" },
+    adult_over: { category:"বেশি ওজন", tip:"আপনি Overweight। নিয়মিত ব্যায়াম করুন এবং খাদ্যাভ্যাস পরিবর্তন করুন।" },
+    adult_obese1: { category:"অস্বাভাবিক ওজন", tip:"আপনি Obese। স্বাস্থ্যকর খাদ্য এবং ব্যায়াম শুরু করুন। ডাক্তারের সাথে পরামর্শ করুন।" },
+    adult_obese2: { category:"অনেক বেশি ওজন বা অস্বাভাবিক উচ্চ BMI", tip:"আপনি Obese। অবিলম্বে ডাক্তারের সাথে পরামর্শ করুন। এই মাত্রার BMI সাধারণত জটিল স্বাস্থ্য সমস্যার ইঙ্গিত দেয়। বিশেষ সতর্কতা: এটি জীবন হুমকির পর্যায়ে পৌঁছে দিতে পারে।" },
+    adult_obese3: { category:"অস্বাভাবিক ওজন", tip:"এই মাত্রার BMI সাধারণত ত্রুটিপূর্ণ ইনপুট (উচ্চতা/ওজন ভুল) বা জটিল স্বাস্থ্য সমস্যার ইঙ্গিত দেয়। বিশেষ সতর্কতা: এটি জীবন হুমকির পর্যায়ে পৌঁছে দিতে পারে। অবিলম্বে পেশাদার চিকিৎসা সহায়তা নিন" },
+    adult_joke: { category:"😳", tip:"আপনি বেঁচে আছেন তো? " }
+  },
+  en: {
+    child_severe_under: { category:"Severely Underweight", tip:"The child's weight is very low. Nutritious food and a doctor's advice are needed." },
+    child_under: { category:"Underweight", tip:"The child's weight is a bit low. Provide nutritious food." },
+    child_normal: { category:"Normal", tip:"The child's weight is normal. Keep up the good eating habits." },
+    child_over: { category:"Overweight", tip:"The child's weight is high. Increase healthy food and physical activity." },
+    child_obese: { category:"Obese", tip:"The child's weight is very high. Please consult a doctor." },
+    adult_under: { category:"Underweight", tip:"You are underweight. Eat nutritious food and consult a doctor." },
+    adult_normal: { category:"Normal", tip:"Your weight is normal. Keep living a healthy life." },
+    adult_over: { category:"Overweight", tip:"You are overweight. Exercise regularly and adjust your diet." },
+    adult_obese1: { category:"Obese", tip:"You are obese. Start a healthy diet and exercise. Please consult a doctor." },
+    adult_obese2: { category:"Very High / Unusual BMI", tip:"You are obese. Consult a doctor immediately. This BMI level usually indicates a serious health concern and, in rare cases, can be life threatening." },
+    adult_obese3: { category:"Abnormal BMI", tip:"This BMI level usually indicates incorrect input (wrong height/weight) or a serious health issue that can, in rare cases, be life threatening. Please seek professional medical help immediately." },
+    adult_joke: { category:"😳", tip:"Are you sure you're okay?" }
+  }
+};
+
+let currentLang = localStorage.getItem('bmiLang') || 'bn';
+let lastComputed = null; // { bmi, heightMeters, age }
+
+function setLanguage(lang){
+    currentLang = lang;
+    localStorage.setItem('bmiLang', lang);
+    document.documentElement.lang = lang;
+    document.getElementById('langBnBtn').classList.toggle('active', lang === 'bn');
+    document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(UI_TEXT[lang][key] !== undefined) el.textContent = UI_TEXT[lang][key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if(UI_TEXT[lang][key] !== undefined) el.placeholder = UI_TEXT[lang][key];
+    });
+
+    if(lang === 'en'){
+        document.getElementById('pageTitle').textContent = "BMI Calculator - Free Online Body Mass Index Tool";
+    } else {
+        document.getElementById('pageTitle').textContent = "BMI ক্যালকুলেটর | Free Online Health & Body Mass Index Tool";
+    }
+
+    // Re-render dynamic parts that depend on language
+    if(lastComputed){
+        updateUI(lastComputed.bmi, lastComputed.heightMeters, lastComputed.age, true);
+    } else {
+        placeholderMsg.textContent = UI_TEXT[lang].placeholderMsg;
+    }
+    renderHistory();
+}
+
+/* ---------------- Calculator logic ---------------- */
+const heightFeetInput = document.getElementById("heightFeet");
+const heightInchInput = document.getElementById("heightInch");
+const weightInput = document.getElementById("weight");
+const ageInput = document.getElementById("age");
+const resultContainer = document.getElementById("resultContainer");
+const weightUnitSpan = document.getElementById("weightUnit");
+const placeholderMsg = document.getElementById("placeholderMsg");
+const bmiValueEl = document.getElementById("bmiValue");
+const categoryChip = document.getElementById("categoryChip");
+const needle = document.getElementById("needle");
+let currentUnit = 'metric'; // 'metric' or 'imperial'
+
+function toggleUnit() {
+    if (currentUnit === 'metric') {
+        weightUnitSpan.textContent = "pounds";
+        weightInput.placeholder = "pounds (lb)";
+        currentUnit = 'imperial';
+    } else {
+        weightUnitSpan.textContent = "kg";
+        weightInput.placeholder = "kg";
+        currentUnit = 'metric';
+    }
+}
+
+function calculateBMI(){
+    const feetRaw = heightFeetInput.value.trim();
+    const inchRaw = heightInchInput.value.trim();
+    const wRaw = weightInput.value.trim();
+    const age = parseInt(ageInput.value) || 0;
+
+    const feet = parseInt(feetRaw) || 0;
+    const inch = parseInt(inchRaw) || 0;
+    let w = parseFloat(wRaw);
+
+    if (currentUnit === 'imperial') {
+        w = w / 2.20462;
+    }
+
+    const t = UI_TEXT[currentLang];
+
+    if(isNaN(w) || w <= 0){ showResult(t.err_weight); return; }
+    if(feet === 0 && inch === 0){ showResult(t.err_height_missing); return; }
+    if(inch < 0 || inch > 11){ showResult(t.err_inch); return; }
+    if(age < 2 || age > 120){ showResult(t.err_age); return; }
+
+    const totalInches = (feet * 12) + inch;
+    const heightMeters = totalInches * 0.0254;
+
+    if(heightMeters <= 0){ showResult(t.err_height_invalid); return; }
+
+    let bmi = w / (heightMeters * heightMeters);
+    bmi = Number(bmi.toFixed(1));
+
+    if (age < 18) {
+        bmi = bmi * 0.95;
+    } else if (age > 65) {
+        bmi = bmi * 1.05;
+    }
+
+    lastComputed = { bmi, heightMeters, age };
+    updateUI(bmi, heightMeters, age);
+}
+
+function calculateIdealWeight(heightMeters) {
+    const lower = 18.5 * heightMeters * heightMeters;
+    const upper = 24.9 * heightMeters * heightMeters;
+    return {
+        kg: { lower: lower.toFixed(1), upper: upper.toFixed(1) },
+        pounds: { lower: (lower * 2.20462).toFixed(1), upper: (upper * 2.20462).toFixed(1) }
+    };
+}
+
+function showResult(msg){
+    placeholderMsg.textContent = msg || UI_TEXT[currentLang].placeholderMsg;
+    placeholderMsg.classList.remove("hidden");
+    bmiValueEl.textContent = "—";
+    categoryChip.classList.add("hidden");
+    needle.style.transform = "translateX(-50%) rotate(-90deg)";
+    resultContainer.classList.add("hidden");
+    lastComputed = null;
+}
+
+function animateNumber(el, target){
+    const duration = 600;
+    const start = performance.now();
+    function frame(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const current = (target * progress).toFixed(1);
+        el.textContent = current;
+        if(progress < 1) requestAnimationFrame(frame);
+        else el.textContent = target.toFixed(1);
+    }
+    requestAnimationFrame(frame);
+}
+
+function getCategoryKey(bmi, age){
+    if(age < 18){
+        if(bmi < 15) return { key:'child_severe_under', color:'var(--under)' };
+        if(bmi < 18) return { key:'child_under', color:'var(--under)' };
+        if(bmi < 25) return { key:'child_normal', color:'var(--normal)' };
+        if(bmi < 30) return { key:'child_over', color:'var(--over)' };
+        return { key:'child_obese', color:'var(--obese)' };
+    }
+    if(bmi < 18.5) return { key:'adult_under', color:'var(--under)' };
+    if(bmi < 25) return { key:'adult_normal', color:'var(--normal)' };
+    if(bmi < 30) return { key:'adult_over', color:'var(--over)' };
+    if(bmi < 35) return { key:'adult_obese1', color:'var(--obese)' };
+    if(bmi < 40) return { key:'adult_obese2', color:'var(--obese)' };
+    if(bmi < 100) return { key:'adult_obese3', color:'var(--obese)' };
+    return { key:'adult_joke', color:'var(--obese)' };
+}
+
+function updateUI(bmi, heightMeters, age, isRerender){
+    const meta = getCategoryKey(bmi, age);
+    const t = CATS[currentLang][meta.key];
+    const category = t.category;
+    const tip = t.tip;
+    const color = meta.color;
+
+    placeholderMsg.classList.add("hidden");
+    if(isRerender){ bmiValueEl.textContent = bmi.toFixed(1); }
+    else { animateNumber(bmiValueEl, bmi); }
+
+    categoryChip.textContent = category;
+    categoryChip.style.background = color;
+    categoryChip.classList.remove("hidden");
+
+    const minBMI = 10, maxBMI = 45;
+    const clamped = Math.min(Math.max(bmi, minBMI), maxBMI);
+    const fraction = (clamped - minBMI) / (maxBMI - minBMI);
+    const angle = -90 + fraction * 180;
+    needle.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+
+    const idealWeight = calculateIdealWeight(heightMeters);
+    document.getElementById("idealWeight").textContent =
+        `${UI_TEXT[currentLang].idealWeightPrefix} ${idealWeight.kg.lower}kg – ${idealWeight.kg.upper}kg  |  ${idealWeight.pounds.lower}lb – ${idealWeight.pounds.upper}lb`;
+    document.getElementById("tip").textContent = tip;
+
+    resultContainer.classList.remove("hidden");
+
+    localStorage.setItem('lastBMI', bmi);
+    window._lastResultText = `${UI_TEXT[currentLang].bmiResultPrefix} ${bmi} (${category})`;
+    window._lastTipText = tip;
+
+    if(!isRerender){
+        autoSaveHistory(window._lastResultText, tip);
+    }
+}
+
+function autoSaveHistory(result, tip){
+    const history = JSON.parse(localStorage.getItem('bmiHistory') || '[]');
+    history.unshift({
+        date: new Date().toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US'),
+        result: result,
+        tip: tip
+    });
+    localStorage.setItem('bmiHistory', JSON.stringify(history.slice(0, 20)));
+    renderHistory();
+}
+
+function saveResult() {
+    const result = window._lastResultText || bmiValueEl.textContent;
+    const tip = document.getElementById("tip").textContent;
+    const history = JSON.parse(localStorage.getItem('bmiHistory') || '[]');
+
+    history.unshift({
+        date: new Date().toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US'),
+        result: result,
+        tip: tip
+    });
+
+    localStorage.setItem('bmiHistory', JSON.stringify(history.slice(0, 20)));
+    renderHistory();
+    alert(UI_TEXT[currentLang].saveAlert);
+}
+
+function shareBMI() {
+    const result = window._lastResultText || bmiValueEl.textContent;
+    const tip = document.getElementById("tip").textContent;
+    const shareText = `${result}\n${tip}\n\n${UI_TEXT[currentLang].shareTagline}\nhttps://chand241.github.io/BMI-Calculator/`;
+
+    if (navigator.share) {
+        navigator.share({ title: UI_TEXT[currentLang].headerTitle, text: shareText }).catch(err => {
+            console.log('Error sharing:', err);
+            copyToClipboard(shareText);
+        });
+    } else {
+        copyToClipboard(shareText);
+    }
+}
+
+function copyToClipboard(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    alert(UI_TEXT[currentLang].copyAlert + text);
+}
+
+function renderHistory(){
+    const historyList = document.getElementById("historyList");
+    const history = JSON.parse(localStorage.getItem('bmiHistory') || '[]');
+    const t = UI_TEXT[currentLang];
+
+    if(history.length === 0){
+        historyList.innerHTML = `<p class="history-empty">${t.historyEmpty}</p>`;
+        return;
+    }
+
+    let html = `<button class="clear-history" onclick="clearHistory()">${t.clearHistory}</button>`;
+    history.forEach(item => {
+        html += `<div class="history-item">
+            <div>
+              <div class="h-result">${item.result}</div>
+              <div class="h-date">${item.date}</div>
+            </div>
+        </div>`;
+    });
+    historyList.innerHTML = html;
+}
+
+function clearHistory(){
+    localStorage.removeItem('bmiHistory');
+    renderHistory();
+}
+
+[heightFeetInput, heightInchInput, weightInput, ageInput].forEach(input => {
+    input.addEventListener('input', () => {
+        showResult('');
+    });
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    setLanguage(currentLang);
+});
+</script>
+</body>
+</html>
